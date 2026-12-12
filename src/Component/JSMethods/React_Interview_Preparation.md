@@ -8,8 +8,8 @@ Point-wise interview answers and focused React examples. Browser examples use Re
 2. [Components, State, and Hooks](#2-components-state-and-hooks)
 3. [Data, Routing, and State Management](#3-data-routing-and-state-management)
 4. [Rendering, Performance, and Accessibility](#4-rendering-performance-and-accessibility)
-5. [Practical Coding and Testing](#5-practical-coding-and-testing)
-6. [Scenario and Senior Questions](#6-scenario-and-senior-questions)
+5. [Scenario and Senior Questions](#5-scenario-and-senior-questions)
+6. [Practical Coding and Testing](#6-practical-coding-and-testing)
 
 ---
 
@@ -631,9 +631,58 @@ function ReportsRoute() {
 
 ---
 
-## 5. Practical Coding and Testing
+## 5. Scenario and Senior Questions
 
-### Question 37: How do you implement a debounced search component?
+### Question 37: A search result from an older request overwrites a newer result. What do you do?
+
+**Answer:**
+1. Identify overlapping requests and reproduce with delayed responses.
+2. Abort obsolete requests if the transport supports it, or attach a request ID and ignore stale results.
+3. Ensure cleanup on unmount and handle aborts separately from genuine errors.
+4. Test that the latest query always controls the visible result.
+
+### Question 38: A large screen rerenders slowly. How do you investigate?
+
+**Answer:**
+1. Profile the interaction with React DevTools and browser performance tools.
+2. Identify expensive components, large lists, broad context updates, and synchronous calculations.
+3. Virtualize lists and narrow state subscriptions where appropriate.
+4. Add memoization only after identifying avoidable repeated work.
+5. Re-measure to confirm improvement and check that behavior remains correct.
+
+### Question 39: How do you decide between local state, Context, Redux, and server-state caching?
+
+**Answer:**
+1. Keep short-lived component UI state local.
+2. Use Context for suitable cross-cutting values with manageable update patterns.
+3. Use a shared client-state library when coordination, workflows, middleware, or tooling justify it.
+4. Use a server-state cache when remote data needs caching, refetching, invalidation, and request lifecycle management.
+5. Avoid storing the same source of truth independently in multiple systems.
+
+### Question 40: How do you make a senior-level design decision?
+
+**Answer:**
+1. Clarify requirements, constraints, risk, and measurable success criteria.
+2. Compare viable options for reliability, accessibility, security, performance, and maintenance.
+3. State assumptions and trade-offs; choose the smallest design that meets the need.
+4. Define tests, observability, rollout, and rollback.
+5. Revisit the decision using production evidence rather than defending an outdated assumption.
+
+### Question 41: What are common React mistakes?
+
+**Answer:**
+1. Mutating state or props directly.
+2. Omitting effect dependencies or using effects for derived state.
+3. Using unstable list keys.
+4. Treating memoization as a correctness guarantee.
+5. Ignoring loading, error, empty, and accessibility states.
+6. Hiding asynchronous errors or placing side effects inside render.
+
+---
+
+## 6. Practical Coding and Testing
+
+### Question 42: How do you implement a debounced search component?
 
 **Answer:**
 1. Keep the input controlled.
@@ -692,7 +741,7 @@ function Search({ searchItems }) {
 // Output: a search field; after a quiet 300 ms, matching results or an error message.
 ```
 
-### Question 38: How do you implement a todo list?
+### Question 43: How do you implement a todo list?
 
 **Answer:**
 1. Give each todo a stable ID.
@@ -734,7 +783,7 @@ function Todos() {
 
 For persisted or multi-user data, generate IDs in the data layer and handle save failures.
 
-### Question 39: How do you test React components with Jest and React Testing Library?
+### Question 44: How do you test React components with Jest and React Testing Library?
 
 **Answer:**
 1. Test user-observable behavior rather than internal implementation details.
@@ -758,50 +807,3 @@ test("increments the displayed value", () => {
 **Note:** The exact test setup and matchers depend on the project's Jest and Testing Library versions.
 
 ---
-
-## 6. Scenario and Senior Questions
-
-### Question 40: A search result from an older request overwrites a newer result. What do you do?
-
-**Answer:**
-1. Identify overlapping requests and reproduce with delayed responses.
-2. Abort obsolete requests if the transport supports it, or attach a request ID and ignore stale results.
-3. Ensure cleanup on unmount and handle aborts separately from genuine errors.
-4. Test that the latest query always controls the visible result.
-
-### Question 41: A large screen rerenders slowly. How do you investigate?
-
-**Answer:**
-1. Profile the interaction with React DevTools and browser performance tools.
-2. Identify expensive components, large lists, broad context updates, and synchronous calculations.
-3. Virtualize lists and narrow state subscriptions where appropriate.
-4. Add memoization only after identifying avoidable repeated work.
-5. Re-measure to confirm improvement and check that behavior remains correct.
-
-### Question 42: How do you decide between local state, Context, Redux, and server-state caching?
-
-**Answer:**
-1. Keep short-lived component UI state local.
-2. Use Context for suitable cross-cutting values with manageable update patterns.
-3. Use a shared client-state library when coordination, workflows, middleware, or tooling justify it.
-4. Use a server-state cache when remote data needs caching, refetching, invalidation, and request lifecycle management.
-5. Avoid storing the same source of truth independently in multiple systems.
-
-### Question 43: How do you make a senior-level design decision?
-
-**Answer:**
-1. Clarify requirements, constraints, risk, and measurable success criteria.
-2. Compare viable options for reliability, accessibility, security, performance, and maintenance.
-3. State assumptions and trade-offs; choose the smallest design that meets the need.
-4. Define tests, observability, rollout, and rollback.
-5. Revisit the decision using production evidence rather than defending an outdated assumption.
-
-### Question 44: What are common React mistakes?
-
-**Answer:**
-1. Mutating state or props directly.
-2. Omitting effect dependencies or using effects for derived state.
-3. Using unstable list keys.
-4. Treating memoization as a correctness guarantee.
-5. Ignoring loading, error, empty, and accessibility states.
-6. Hiding asynchronous errors or placing side effects inside render.

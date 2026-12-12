@@ -9,7 +9,7 @@ Point-wise interview answers for React Native CLI fundamentals through productio
 3. [Data, State, and Device Features](#3-data-state-and-device-features)
 4. [Architecture and Native Integration](#4-architecture-and-native-integration)
 5. [Performance, Builds, and Security](#5-performance-builds-and-security)
-6. [Practical Coding and Scenarios](#6-practical-coding-and-scenarios)
+6. [Scenarios and Senior Questions](#6-scenarios-and-senior-questions)
 7. [Android and iOS Builds and Store Deployment](#7-android-and-ios-builds-and-store-deployment)
 8. [Firebase and Push Notifications](#8-firebase-and-push-notifications)
 9. [Deep Linking](#9-deep-linking)
@@ -17,6 +17,7 @@ Point-wise interview answers for React Native CLI fundamentals through productio
 11. [CLI Development and Native UI](#11-cli-development-and-native-ui)
 12. [Architecture, Testing, and Operations](#12-architecture-testing-and-operations)
 13. [TypeScript with React Native](#13-typescript-with-react-native)
+14. [Practical Coding](#14-practical-coding)
 
 ---
 
@@ -91,7 +92,16 @@ Point-wise interview answers for React Native CLI fundamentals through productio
 6. `Pressable` supports flexible press interactions such as press-in, press-out, and long-press; it is generally preferred for new custom controls.
 7. `TouchableOpacity` is a common older touch wrapper that lowers opacity while pressed; `Button` is a simple platform button with fewer styling options.
 
-### Question 8: How should reusable React Native components handle platform-specific behavior?
+### Question 8: What are the differences between `Button`, `TouchableOpacity`, and `Pressable`, and when should each be used?
+
+**Answer:**
+1. Use React Native's built-in `Button` for a simple action when its platform appearance and limited styling options are sufficient.
+2. Use `Pressable` for custom controls that need flexible pressed-state styling or press-in, press-out, and long-press behavior.
+3. `TouchableOpacity` reduces opacity while pressed. It remains useful in existing code or for simple fade feedback, but `Pressable` is generally the more flexible choice for new custom controls.
+4. For custom `Pressable` or `TouchableOpacity` buttons, provide an appropriate `accessibilityRole`, accessible name, and disabled state.
+5. Keep touch targets usable and avoid nesting interactive controls inside one another.
+
+### Question 9: How should reusable React Native components handle platform-specific behavior?
 
 **Answer:**
 1. Give a reusable component one clear responsibility and a small, well-named prop interface.
@@ -100,7 +110,7 @@ Point-wise interview answers for React Native CLI fundamentals through productio
 4. Keep business/data-fetching logic separate unless the component is intentionally a screen-level feature.
 5. Test behavior and accessibility on both platforms; do not assume one platform's rendering or interaction proves the other works.
 
-### Question 9: How do React Native styles and Flexbox work?
+### Question 10: How do React Native styles and Flexbox work?
 
 **Answer:**
 1. Styles are JavaScript objects, commonly grouped with `StyleSheet.create`.
@@ -132,7 +142,7 @@ const styles = StyleSheet.create({
 // Output: "Welcome" appears centered in the available view.
 ```
 
-### Question 10: How should safe areas be handled?
+### Question 11: How should safe areas be handled?
 
 **Answer:**
 1. Safe-area insets prevent important content from overlapping notches, status bars, and home indicators.
@@ -141,7 +151,7 @@ const styles = StyleSheet.create({
 4. Apply insets to the correct screen/container rather than adding arbitrary fixed padding.
 5. Test on devices with different cutouts, orientations, and system bars.
 
-### Question 11: How does navigation work in React Native?
+### Question 12: How does navigation work in React Native?
 
 **Answer:**
 1. Navigation libraries commonly support stack, bottom-tab, material-top-tab, and drawer patterns; some navigators require separate packages.
@@ -194,7 +204,7 @@ This example requires the compatible React Navigation packages and any native se
 
 ## 3. Data, State, and Device Features
 
-### Question 12: How should authentication, token refresh, and protected navigation be designed?
+### Question 13: How should authentication, token refresh, and protected navigation be designed?
 
 **Answer:**
 1. Treat server-side credential validation as authoritative; never rely on client-side checks to authenticate a user.
@@ -205,7 +215,7 @@ This example requires the compatible React Navigation packages and any native se
 6. Avoid logging tokens. A JWT may be signed without being encrypted, and decoding its claims on the client does not make them trusted authorization data.
 7. Test expired sessions, offline errors, duplicate submissions, and back navigation.
 
-### Question 13: What are AsyncStorage, secure storage, and local databases used for?
+### Question 14: What are AsyncStorage, secure storage, and local databases used for?
 
 **Answer:**
 1. AsyncStorage-style libraries are asynchronous key-value stores for non-secret preferences or cached values; they are not secure vaults.
@@ -214,7 +224,7 @@ This example requires the compatible React Navigation packages and any native se
 4. Choose storage based on sensitivity, query needs, encryption, synchronization, backup, and migration requirements.
 5. Version and migrate persisted data; handle corrupt, missing, or stale data.
 
-### Question 14: When should a React Native app use SQLite?
+### Question 15: When should a React Native app use SQLite?
 
 **Answer:**
 1. Use a relational local database when the app needs structured queries, indexes, transactions, or substantial offline data; AsyncStorage is a key-value store, not a SQL database.
@@ -223,7 +233,7 @@ This example requires the compatible React Navigation packages and any native se
 4. Design indexes and backup/encryption behavior before shipping persisted data.
 5. Keep database access behind a small data layer and test migrations against representative existing user data.
 
-### Question 15: How should `FlatList` pagination and infinite scrolling be implemented and optimized?
+### Question 16: How should `FlatList` pagination and infinite scrolling be implemented and optimized?
 
 **Answer:**
 1. Prefer `FlatList` or `SectionList` for large datasets; `ScrollView` eagerly renders all children.
@@ -237,7 +247,7 @@ This example requires the compatible React Navigation packages and any native se
 9. Prefer cursor pagination when the server supports it; offset pages may shift as records change.
 10. Handle pagination errors with a retry path, and do not advance the cursor until the request outcome is known.
 
-### Question 16: What should be considered for images and camera access?
+### Question 17: What should be considered for images and camera access?
 
 **Answer:**
 1. Use appropriately sized image assets; avoid decoding a huge original for a small view.
@@ -247,7 +257,7 @@ This example requires the compatible React Navigation packages and any native se
 5. Test on physical devices because simulator and emulator camera behavior may differ.
 6. For tests, mock the native camera module to test JavaScript states and permission/error handling; use a device or simulator end-to-end test for the actual capture/native integration.
 
-### Question 17: How should runtime permissions be requested?
+### Question 18: How should runtime permissions be requested?
 
 **Answer:**
 1. Request only permissions required for a user-facing feature.
@@ -256,14 +266,14 @@ This example requires the compatible React Navigation packages and any native se
 4. Provide a clear route to system settings when appropriate; do not repeatedly prompt after denial.
 5. Keep permission declarations, privacy disclosures, and actual app behavior consistent.
 
-### Question 18: How should keyboard and network state be handled in React Native?
+### Question 19: How should keyboard and network state be handled in React Native?
 
 **Answer:**
 1. Keyboard behavior depends on platform, input type, and screen layout; test focus, scrolling, and dismissal on devices.
 2. Network connectivity indicators are advisory; a connected device can still fail to reach a service.
 3. Use request-level success and error handling rather than treating a connectivity event as proof that an API request will succeed.
 
-### Question 19: How should offline support be implemented?
+### Question 20: How should offline support be implemented?
 
 **Answer:**
 1. Define which data can be read offline and how it is cached.
@@ -276,7 +286,7 @@ This example requires the compatible React Navigation packages and any native se
 
 ## 4. Architecture and Native Integration
 
-### Question 20: What are the Bridge architecture and New Architecture?
+### Question 21: What are the Bridge architecture and New Architecture?
 
 **Answer:**
 1. Historically, JavaScript and native code communicated through an asynchronous serialized Bridge.
@@ -286,7 +296,7 @@ This example requires the compatible React Navigation packages and any native se
 5. Confirm whether the app enables the architecture and whether each native dependency supports it.
 6. Do not assume JSI makes all cross-language calls synchronous or eliminates every performance cost.
 
-### Question 21: What are JSI, Fabric, TurboModules, Codegen, and Hermes?
+### Question 22: What are JSI, Fabric, TurboModules, Codegen, and Hermes?
 
 **Answer:**
 1. JSI is a C++ interface that allows JavaScript engines to interact with native/C++ facilities.
@@ -296,7 +306,7 @@ This example requires the compatible React Navigation packages and any native se
 5. Hermes is a JavaScript engine optimized for React Native use cases; the configured engine can depend on project/version choices.
 6. These concepts should be explained against the exact React Native version used by the app.
 
-### Question 22: What are native modules, native components, and native event emitters?
+### Question 23: What are native modules, native components, and native event emitters?
 
 **Answer:**
 1. A native module exposes platform functionality to JavaScript.
@@ -306,7 +316,7 @@ This example requires the compatible React Navigation packages and any native se
 5. JavaScript-to-native calls should validate inputs and surface errors instead of failing silently.
 6. Prefer maintained community or platform packages unless custom native behavior is necessary.
 
-### Question 23: How do Android and iOS application lifecycles affect React Native?
+### Question 24: How do Android and iOS application lifecycles affect React Native?
 
 **Answer:**
 1. Android activities and iOS application scenes have different native lifecycle callbacks.
@@ -315,7 +325,7 @@ This example requires the compatible React Navigation packages and any native se
 4. Native modules may need to react to lifecycle changes and unregister resources correctly.
 5. Test app suspension, resume, process recreation, permissions, and notification flows on real devices.
 
-### Question 24: How should background tasks be handled?
+### Question 25: How should background tasks be handled?
 
 **Answer:**
 1. Do not assume JavaScript continues running indefinitely after the app moves to the background.
@@ -325,7 +335,7 @@ This example requires the compatible React Navigation packages and any native se
 5. Test battery restrictions, force-quit behavior, and operating-system scheduling on devices.
 6. Timers may be delayed or suspended while the app is backgrounded; never use `setTimeout` or `setInterval` as a reliable background scheduler. Use an OS-supported background task mechanism for work that must survive suspension.
 
-### Question 25: How do you build an Android or iOS native module?
+### Question 26: How do you build an Android or iOS native module?
 
 **Answer:**
 1. Define a small typed API and document threading, permission, error, and lifecycle behavior.
@@ -339,7 +349,7 @@ This example requires the compatible React Navigation packages and any native se
 
 ## 5. Performance, Builds, and Security
 
-### Question 26: How do you diagnose and improve React Native performance?
+### Question 27: How do you diagnose and improve React Native performance?
 
 **Answer:**
 1. Measure on representative physical devices and release-like builds.
@@ -351,7 +361,7 @@ This example requires the compatible React Navigation packages and any native se
 7. Dropped frames occur when work blocks the UI thread, JavaScript thread, or rendering pipeline past a frame deadline; large lists, expensive layout, image decoding, and excessive updates can contribute.
 8. Profile the affected interaction to find the responsible thread and test the fix on lower-end supported hardware.
 
-### Question 27: What are Fastlane, R8/ProGuard, and crash reporting used for?
+### Question 28: What are Fastlane, R8/ProGuard, and crash reporting used for?
 
 **Answer:**
 1. Fastlane can automate repeatable build, signing, test, and release steps.
@@ -360,7 +370,7 @@ This example requires the compatible React Navigation packages and any native se
 4. Scrub personal data and secrets from logs, breadcrumbs, and crash reports.
 5. Test the production configuration; debug success does not guarantee release success.
 
-### Question 28: What are OTA updates and CodePush limitations?
+### Question 29: What are OTA updates and CodePush limitations?
 
 **Answer:**
 1. OTA systems can deliver compatible JavaScript and assets without a full store release, subject to platform policy and provider behavior.
@@ -370,7 +380,7 @@ This example requires the compatible React Navigation packages and any native se
 5. Microsoft App Center shut down on March 31, 2025, including its CodePush service; verify the current support, ownership, and store-policy compliance of any alternative before adopting it.
 6. Do not assume an OTA update bypasses app-store review rules or makes secrets in JavaScript private.
 
-### Question 29: What are the mobile security best practices?
+### Question 30: What are the mobile security best practices?
 
 **Answer:**
 1. Enforce authorization on the server; client-side checks are not a security boundary.
@@ -384,73 +394,7 @@ This example requires the compatible React Navigation packages and any native se
 
 ---
 
-## 6. Practical Coding and Scenarios
-
-### Question 30: How should a React Native `FlatList` represent loading, empty, error, and refresh states?
-
-**Answer:**
-1. Track data, loading, refreshing, and error states separately.
-2. Check HTTP status and display a safe user-facing error.
-3. Use stable keys and provide an empty state.
-4. Clean up or ignore requests that finish after unmount; production code should also validate response data.
-
-```jsx
-import { FlatList, Text } from "react-native";
-import { useCallback, useEffect, useRef, useState } from "react";
-
-export function PeopleScreen() {
-  const [people, setPeople] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [refreshing, setRefreshing] = useState(false);
-  const [error, setError] = useState(null);
-  const isMounted = useRef(false);
-
-  const loadPeople = useCallback(async (isRefresh = false) => {
-    if (isRefresh) setRefreshing(true);
-    try {
-      const response = await fetch("https://api.example.com/people");
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      const result = await response.json();
-      if (isMounted.current) setPeople(result);
-    } catch (caught) {
-      if (isMounted.current) {
-        setError(caught instanceof Error ? caught.message : "Request failed");
-      }
-    } finally {
-      if (isMounted.current) {
-        setLoading(false);
-        setRefreshing(false);
-      }
-    }
-  }, []);
-
-  useEffect(() => {
-    isMounted.current = true;
-    loadPeople();
-    return () => {
-      isMounted.current = false;
-    };
-  }, [loadPeople]);
-
-  if (loading) return <Text>Loading...</Text>;
-  if (error) return <Text accessibilityRole="alert">Unable to load people.</Text>;
-
-  return (
-    <FlatList
-      data={people}
-      keyExtractor={(person) => String(person.id)}
-      renderItem={({ item }) => <Text>{item.name}</Text>}
-      refreshing={refreshing}
-      onRefresh={() => {
-        setError(null);
-        loadPeople(true);
-      }}
-      ListEmptyComponent={<Text>No people found.</Text>}
-    />
-  );
-}
-// Output: "Loading..." first, then people rows, the empty message, or a safe error message.
-```
+## 6. Scenarios and Senior Questions
 
 ### Question 31: A release crashes but debug works. How do you investigate?
 
@@ -1219,3 +1163,73 @@ export function PeopleScreen() {
 2. Supply that type to the navigator and use the navigation library's typed screen props or hooks for screen code.
 3. Keep route parameters serializable and small; type checking does not validate URLs or data received from outside the application at runtime.
 4. Recheck the React Navigation TypeScript guide when upgrading its major version because navigator types can change.
+
+---
+
+## 14. Practical Coding
+
+### Question 74: How should a React Native `FlatList` represent loading, empty, error, and refresh states?
+
+**Answer:**
+1. Track data, loading, refreshing, and error states separately.
+2. Check HTTP status and display a safe user-facing error.
+3. Use stable keys and provide an empty state.
+4. Clean up or ignore requests that finish after unmount; production code should also validate response data.
+
+```jsx
+import { FlatList, Text } from "react-native";
+import { useCallback, useEffect, useRef, useState } from "react";
+
+export function PeopleScreen() {
+  const [people, setPeople] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
+  const [error, setError] = useState(null);
+  const isMounted = useRef(false);
+
+  const loadPeople = useCallback(async (isRefresh = false) => {
+    if (isRefresh) setRefreshing(true);
+    try {
+      const response = await fetch("https://api.example.com/people");
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const result = await response.json();
+      if (isMounted.current) setPeople(result);
+    } catch (caught) {
+      if (isMounted.current) {
+        setError(caught instanceof Error ? caught.message : "Request failed");
+      }
+    } finally {
+      if (isMounted.current) {
+        setLoading(false);
+        setRefreshing(false);
+      }
+    }
+  }, []);
+
+  useEffect(() => {
+    isMounted.current = true;
+    loadPeople();
+    return () => {
+      isMounted.current = false;
+    };
+  }, [loadPeople]);
+
+  if (loading) return <Text>Loading...</Text>;
+  if (error) return <Text accessibilityRole="alert">Unable to load people.</Text>;
+
+  return (
+    <FlatList
+      data={people}
+      keyExtractor={(person) => String(person.id)}
+      renderItem={({ item }) => <Text>{item.name}</Text>}
+      refreshing={refreshing}
+      onRefresh={() => {
+        setError(null);
+        loadPeople(true);
+      }}
+      ListEmptyComponent={<Text>No people found.</Text>}
+    />
+  );
+}
+// Output: "Loading..." first, then people rows, the empty message, or a safe error message.
+```

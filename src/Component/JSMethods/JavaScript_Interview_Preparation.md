@@ -8,7 +8,7 @@ Point-wise interview answers, examples, and coding exercises from basic through 
 2. [Intermediate JavaScript](#2-intermediate-javascript)
 3. [Advanced JavaScript](#3-advanced-javascript)
 4. [Coding Interview Questions](#4-coding-interview-questions)
-5. [Output-Based Questions](#5-output-based-questions)
+5. [Output-Based Coding Questions](#5-output-based-coding-questions)
 
 ---
 
@@ -729,7 +729,7 @@ function throttle(callback, interval) {
 
 ---
 
-## 5. Output-Based Questions
+## 5. Output-Based Coding Questions
 
 ### Question 39: What output do hoisting, closures, promises, and reference examples produce?
 
