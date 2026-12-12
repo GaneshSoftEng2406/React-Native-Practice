@@ -13,6 +13,7 @@ const SpliceSlice = () => {
   console.log("spliceData--+->", data);
 
   data.splice(1, 2, "Kamal");
+  
   console.log("spliceData--Delete-->", data);
 
   return (
