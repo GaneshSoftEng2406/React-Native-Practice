@@ -1,4 +1,4 @@
-# React.js Interview Preparation
+# React Interview Preparation
 
 Point-wise interview answers and focused React examples. Browser examples use React function components and JSX; they are illustrative and assume the relevant React packages and build tooling are installed.
 
@@ -135,6 +135,15 @@ export default function Counter() {
 // Output: button initially shows "Count: 0"; one click shows "Count: 1".
 ```
 
+### Question: What happens when class-component `setState` is called?
+
+**Answer:**
+1. `setState` queues a state update and schedules React to render; updates may be batched, so code should not assume the state changed immediately.
+2. For class components, an object passed to `setState` shallowly merges into the current state; `useState` setters replace that Hook's state value.
+3. Use the functional updater form when the next value depends on previous state, because several queued updates may be processed together.
+4. Read the updated result in a later render/lifecycle or use the class callback when appropriate, rather than reading `this.state` immediately after calling `setState`.
+5. Follow the [React `Component.setState` reference](https://react.dev/reference/react/Component#setstate) for current batching and updater behavior.
+
 ### Question: What is `useEffect`, and how should its dependencies be chosen?
 
 **Answer:**
@@ -160,6 +169,16 @@ function PageTitle({ title }) {
 ```
 
 This example uses the browser `document` API and requires a web runtime.
+
+### Question: How does `useLayoutEffect` differ from `useEffect`?
+
+**Answer:**
+1. Both Hooks synchronize with external systems and require correct dependency and cleanup logic.
+2. `useLayoutEffect` runs synchronously after React commits changes and before the browser paints; `useEffect` generally lets the browser paint first.
+3. Use `useLayoutEffect` only when work such as measuring layout must happen before paint to avoid visible flicker. Prefer `useEffect` for ordinary subscriptions, requests, and non-visual synchronization.
+4. `useLayoutEffect` can block painting and hurt performance. Its browser timing description does not imply a DOM exists in React Native; verify platform-specific behavior before relying on it there.
+5. In development Strict Mode, setup/cleanup may run an extra cycle, so effects must clean up correctly.
+6. See the [React `useLayoutEffect` reference](https://react.dev/reference/react/useLayoutEffect) for its API and caveats.
 
 ### Question: When should `useRef` be used?
 
@@ -244,6 +263,21 @@ function App() {
 2. It shares behavior, not one shared state instance; each caller has its own Hook state unless backed by shared state.
 3. It follows the Rules of Hooks and should expose a small, clear API.
 4. It should clean up subscriptions and timers it creates.
+
+### Question: What is a higher-order component (HOC), and when is it useful?
+
+**Answer:**
+1. A HOC is a function that accepts a component and returns an enhanced component, commonly for cross-cutting behavior such as access control, instrumentation, or legacy integrations.
+2. It composes behavior around a component; it does not mutate the wrapped component.
+3. Preserve the wrapped component's props and useful static metadata, provide a descriptive `displayName`, and forward refs when the API requires them.
+4. Prefer Hooks and composition for new code when they make dependencies and data flow clearer; avoid stacking many opaque HOCs.
+
+### Question: What is the render-prop pattern?
+
+**Answer:**
+1. A render prop is a function prop (often named `render` or supplied as a function child) that lets a parent choose what UI to render from data provided by a component.
+2. It can share behavior while keeping rendering customizable, but deeply nested render callbacks can reduce readability.
+3. Custom Hooks or ordinary component composition may be simpler for new code; use render props when the explicit rendering callback is valuable.
 
 ### Question: How do controlled and uncontrolled inputs differ?
 
@@ -526,6 +560,7 @@ Error Boundaries do not catch event-handler errors or arbitrary asynchronous err
 3. Recreating an object or callback during each parent render may defeat memoization.
 4. A custom comparison must be correct; ignoring a meaningful prop can produce stale UI.
 5. Memoization is not guaranteed to improve performance and should follow measurement.
+6. Class components can extend `PureComponent` for a similar shallow comparison of props and state; immutable updates are needed for that comparison to detect changes.
 
 **Example**
 

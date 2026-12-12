@@ -29,16 +29,15 @@ const greet = (name) => `Hello, ${name}!`;
 console.log(greet("Ada")); // Output: Hello, Ada!
 ```
 
-**Output:** `Hello, Ada!`
-
 ### Question: What are JavaScript's data types?
 
 **Answer:**
 1. The primitive types are `undefined`, `null`, `boolean`, `number`, `bigint`, `string`, and `symbol`.
 2. Objects are non-primitive values; arrays, functions, dates, maps, and sets are objects.
 3. Primitive values are immutable; objects are accessed through references and can be mutable.
-4. `typeof null` returns `"object"` for historical reasons. Use `value === null` to test null.
-5. Use `Array.isArray(value)` to distinguish arrays from ordinary objects and `Number.isNaN(value)` to test `NaN`.
+4. `undefined` commonly represents a missing/unassigned value; `null` is an explicit absence value. Their exact meaning depends on the program's data contract.
+5. `typeof null` returns `"object"` for historical reasons. Use `value === null` to test null.
+6. Use `Array.isArray(value)` to distinguish arrays from ordinary objects and `Number.isNaN(value)` to test `NaN`.
 
 **Example**
 
@@ -580,8 +579,6 @@ console.log(unique([1, 2, 1]), minMax([4, -1, 7]), secondLargest([5, 1, 5, 3]));
 // Output: [1, 2] { min: -1, max: 7 } 3
 ```
 
-**Output:** `[1, 2] { min: -1, max: 7 } 3`
-
 ### Question: How do you find a missing number, even/odd values, and sort numbers?
 
 **Answer:**
@@ -659,8 +656,6 @@ const fizzBuzz = (n) =>
 console.log(isPrime(11), fibonacci(7), factorial(5), fizzBuzz(5));
 // Output: true [0, 1, 1, 2, 3, 5, 8] 120 [1, 2, "Fizz", 4, "Buzz"].
 ```
-
-**Output:** `true [0, 1, 1, 2, 3, 5, 8] 120 [1, 2, "Fizz", 4, "Buzz"]`
 
 ### Question: How do you implement custom `map`, `filter`, and `reduce`?
 
