@@ -14,7 +14,7 @@ Point-wise interview answers, examples, and coding exercises from basic through 
 
 ## 1. Basic JavaScript
 
-### Question: What is JavaScript?
+### Question 1: What is JavaScript?
 
 **Answer:**
 1. JavaScript is a high-level, dynamically typed programming language standardized as ECMAScript.
@@ -29,7 +29,7 @@ const greet = (name) => `Hello, ${name}!`;
 console.log(greet("Ada")); // Output: Hello, Ada!
 ```
 
-### Question: What are JavaScript's data types?
+### Question 2: What are JavaScript's data types?
 
 **Answer:**
 1. The primitive types are `undefined`, `null`, `boolean`, `number`, `bigint`, `string`, and `symbol`.
@@ -49,7 +49,7 @@ console.log(Number.isNaN(NaN));   // true
 // Output: "bigint", "object", true, true (one value per line).
 ```
 
-### Question: How do `var`, `let`, and `const` differ?
+### Question 3: How do `var`, `let`, and `const` differ?
 
 **Answer:**
 1. `var` is function-scoped (or global in a script), can be redeclared, and is initialized to `undefined` during declaration instantiation.
@@ -68,7 +68,7 @@ console.log(user.name); // Output: Grace
 // user = {};        // TypeError: cannot reassign the const binding
 ```
 
-### Question: What are scope, hoisting, and the temporal dead zone?
+### Question 4: What are scope, hoisting, and the temporal dead zone?
 
 **Answer:**
 1. Scope determines where a binding can be read or changed: global, function, or block scope.
@@ -88,7 +88,7 @@ let value = 3;
 // Output: undefined
 ```
 
-### Question: What is type conversion and coercion?
+### Question 5: What is type conversion and coercion?
 
 **Answer:**
 1. Explicit conversion is requested by code, for example `Number("42")`.
@@ -108,7 +108,7 @@ console.log(0 === false);  // false
 // Output: 42, "52", 3, true, false (one value per line).
 ```
 
-### Question: How do operators, conditionals, and loops work?
+### Question 6: How do operators, conditionals, and loops work?
 
 **Answer:**
 1. Operators include arithmetic, assignment, comparison, logical, bitwise, and conditional operators.
@@ -127,7 +127,7 @@ console.log(quantity || 10); // 10
 // Output: 0, then 10.
 ```
 
-### Question: What are functions, callbacks, and arrow functions?
+### Question 7: What are functions, callbacks, and arrow functions?
 
 **Answer:**
 1. Functions are first-class values: they can be stored, passed as arguments, and returned.
@@ -148,7 +148,7 @@ console.log(multiply(4), square(3)); // 4 9
 // Output: 4 9
 ```
 
-### Question: What are strings, arrays, and common array methods?
+### Question 8: What are strings, arrays, and common array methods?
 
 **Answer:**
 1. Strings are immutable; methods such as `slice`, `includes`, `replace`, `split`, `trim`, and `toLowerCase` return values.
@@ -168,7 +168,7 @@ console.log([10, 2, 1].sort((a, b) => a - b)); // [1, 2, 10]
 // Output: [20, 40], then [1, 2, 10].
 ```
 
-### Question: How do objects and object methods work?
+### Question 9: How do objects and object methods work?
 
 **Answer:**
 1. Objects store properties as keys and values; property keys are strings or symbols.
@@ -187,7 +187,7 @@ console.log(name, Object.keys(details)); // Ada ["role"]
 // Output: Ada ["role"].
 ```
 
-### Question: Explain destructuring, rest, spread, optional chaining, and nullish coalescing.
+### Question 10: Explain destructuring, rest, spread, optional chaining, and nullish coalescing.
 
 **Answer:**
 1. Destructuring extracts array elements or object properties into bindings.
@@ -206,7 +206,7 @@ console.log(name, other.address.city, city); // Ada London London
 // Output: Ada London London.
 ```
 
-### Question: How does JSON serialization work?
+### Question 11: How does JSON serialization work?
 
 **Answer:**
 1. `JSON.stringify` converts JSON-compatible values to JSON text; `JSON.parse` parses JSON text and throws on invalid JSON.
@@ -227,7 +227,7 @@ console.log(JSON.parse(text).id); // 7
 
 ## 2. Intermediate JavaScript
 
-### Question: What are execution contexts, the call stack, and closures?
+### Question 12: What are execution contexts, the call stack, and closures?
 
 **Answer:**
 1. An execution context tracks bindings and the execution state of global code or a function.
@@ -248,7 +248,7 @@ console.log(next(), next()); // 1 2
 // Output: 1 2
 ```
 
-### Question: How does `this` work with `call`, `apply`, and `bind`?
+### Question 13: How does `this` work with `call`, `apply`, and `bind`?
 
 **Answer:**
 1. For ordinary functions, `this` is generally determined by the call site.
@@ -269,7 +269,7 @@ console.log(greet.call(person, "Hello")); // Hello, Ada
 // Output: Hello, Ada
 ```
 
-### Question: What are promises and `async`/`await`?
+### Question 14: What are promises and `async`/`await`?
 
 **Answer:**
 1. A promise represents the eventual fulfillment or rejection of an asynchronous operation.
@@ -291,7 +291,7 @@ loadLabel().then(console.log); // ready
 // Output: ready (in a later promise reaction).
 ```
 
-### Question: How do `Promise.all`, `allSettled`, `race`, and `any` differ?
+### Question 15: How do `Promise.all`, `allSettled`, `race`, and `any` differ?
 
 **Answer:**
 1. `Promise.all` fulfills when every input fulfills and rejects when an input rejects; it does not cancel other work.
@@ -300,7 +300,7 @@ loadLabel().then(console.log); // ready
 4. `Promise.any` fulfills with the first fulfillment; if all reject, it rejects with `AggregateError`.
 5. Use the combinator that matches the desired failure and completion policy.
 
-### Question: Explain the event loop, microtasks, and timers.
+### Question 16: Explain the event loop, microtasks, and timers.
 
 **Answer:**
 1. Synchronous JavaScript runs to completion on its execution thread.
@@ -323,7 +323,7 @@ console.log("B");
 
 **Typical output:** `A`, `B`, `promise`, `timer`.
 
-### Question: What are prototypes, constructor functions, classes, and inheritance?
+### Question 17: What are prototypes, constructor functions, classes, and inheritance?
 
 **Answer:**
 1. JavaScript objects can delegate property lookup through a prototype chain.
@@ -346,7 +346,7 @@ console.log(new Dog("Rex").speak()); // Rex barks
 // Output: Rex barks
 ```
 
-### Question: How do shallow copies, deep copies, and object integrity methods differ?
+### Question 18: How do shallow copies, deep copies, and object integrity methods differ?
 
 **Answer:**
 1. Assigning an object copies its reference, not the object.
@@ -366,7 +366,7 @@ console.log(original.nested.value); // 2: nested reference is shared
 // Output: 2
 ```
 
-### Question: What are `Map`, `Set`, `WeakMap`, and `WeakSet`?
+### Question 19: What are `Map`, `Set`, `WeakMap`, and `WeakSet`?
 
 **Answer:**
 1. `Map` stores key/value pairs and allows keys of any type.
@@ -375,7 +375,7 @@ console.log(original.nested.value); // 2: nested reference is shared
 4. `WeakSet` uses weakly held object values and is not enumerable.
 5. Weak collections are useful for metadata associated with object lifetimes; they cannot be iterated because entries may be collected at any time.
 
-### Question: What are higher-order functions, pure functions, currying, recursion, and memoization?
+### Question 20: What are higher-order functions, pure functions, currying, recursion, and memoization?
 
 **Answer:**
 1. A higher-order function accepts a function, returns a function, or both.
@@ -393,7 +393,7 @@ console.log(add(2)(3)); // 5
 // Output: 5
 ```
 
-### Question: How do debouncing and throttling differ?
+### Question 21: How do debouncing and throttling differ?
 
 **Answer:**
 1. Debouncing delays work until calls stop for a configured interval.
@@ -402,7 +402,7 @@ console.log(add(2)(3)); // 5
 4. Production implementations may need cancellation, trailing calls, leading calls, and max-wait behavior.
 5. Test timer-based code with fake timers and consider callback errors and component cleanup.
 
-### Question: How should errors and ES modules be handled?
+### Question 22: How should errors and ES modules be handled?
 
 **Answer:**
 1. Throw meaningful `Error` objects for exceptional failures and preserve causes when wrapping errors.
@@ -415,7 +415,7 @@ console.log(add(2)(3)); // 5
 
 ## 3. Advanced JavaScript
 
-### Question: How does a JavaScript engine execute and optimize code?
+### Question 23: How does a JavaScript engine execute and optimize code?
 
 **Answer:**
 1. Engines parse source and create internal representations before execution.
@@ -424,7 +424,7 @@ console.log(add(2)(3)); // 5
 4. V8 is used by Chromium and Node.js; other runtimes use different engines.
 5. Profile the actual target runtime instead of assuming engine-specific behavior.
 
-### Question: How do memory management, garbage collection, and memory leaks relate?
+### Question 24: How do memory management, garbage collection, and memory leaks relate?
 
 **Answer:**
 1. Garbage collectors reclaim objects that are no longer reachable from program roots.
@@ -433,7 +433,7 @@ console.log(add(2)(3)); // 5
 4. Compare memory over repeatable workloads and inspect retaining paths with runtime/platform profiling tools.
 5. Setting a variable to `null` does not guarantee immediate collection.
 
-### Question: What are event bubbling, capturing, propagation, and delegation?
+### Question 25: What are event bubbling, capturing, propagation, and delegation?
 
 **Answer:**
 1. In browser DOM events, propagation commonly has capture, target, and bubble phases.
@@ -451,7 +451,7 @@ document.querySelector("#list").addEventListener("click", (event) => {
 // Output: clicking a matching button logs its data-id; other clicks log nothing.
 ```
 
-### Question: What are iterators, generators, symbols, `Proxy`, and `Reflect`?
+### Question 26: What are iterators, generators, symbols, `Proxy`, and `Reflect`?
 
 **Answer:**
 1. An iterable provides `[Symbol.iterator]`; an iterator's `next()` returns `{ value, done }`.
@@ -461,7 +461,7 @@ document.querySelector("#list").addEventListener("click", (event) => {
 5. Reflect provides methods corresponding to many object operations and is useful inside Proxy traps.
 6. Prefer ordinary data structures unless metaprogramming solves a concrete problem.
 
-### Question: What are lazy evaluation and referential equality?
+### Question 27: What are lazy evaluation and referential equality?
 
 **Answer:**
 1. Lazy evaluation delays computation until a value is needed. `&&`, `||`, `??`, conditional expressions, and generators can avoid unnecessary work.
@@ -470,7 +470,7 @@ document.querySelector("#list").addEventListener("click", (event) => {
 4. Shallow comparison checks top-level values/references; deep comparison recursively inspects contents and may be costly or fail on cycles.
 5. Frameworks that rely on reference identity to detect changes can miss mutations; produce new values when updating state.
 
-### Question: How do workers and asynchronous race prevention work?
+### Question 28: How do workers and asynchronous race prevention work?
 
 **Answer:**
 1. A promise does not make CPU-heavy work parallel.
@@ -480,7 +480,7 @@ document.querySelector("#list").addEventListener("click", (event) => {
 5. Cancel obsolete requests when supported, tag requests and ignore stale results, serialize operations when order matters, or make server writes idempotent.
 6. `AbortController` support depends on the target runtime/network stack, and client cancellation does not guarantee the server did not process a request.
 
-### Question: What are browser storage APIs and common web security risks?
+### Question 29: What are browser storage APIs and common web security risks?
 
 **Answer:**
 1. Cookies, `localStorage`, and `sessionStorage` are browser APIs, not part of the JavaScript language itself.
@@ -494,7 +494,7 @@ document.querySelector("#list").addEventListener("click", (event) => {
 
 ## 4. Coding Interview Questions
 
-### Question: How do you reverse a string, reverse word order, and reverse each word?
+### Question 30: How do you reverse a string, reverse word order, and reverse each word?
 
 **Answer:**
 1. `[...text]` iterates Unicode code points; complex grapheme clusters may require `Intl.Segmenter`.
@@ -513,7 +513,7 @@ console.log(reverseEachWord("hi there"));           // "ih ereht"
 // Output: "olleh", "now JavaScript learn", "ih ereht" (one value per line).
 ```
 
-### Question: How do you check a palindrome and anagrams?
+### Question 31: How do you check a palindrome and anagrams?
 
 **Answer:**
 1. Normalize input according to the requirements (case, whitespace, punctuation, and locale).
@@ -535,7 +535,7 @@ console.log(areAnagrams("listen", "silent"));                 // true
 // Output: true, then true.
 ```
 
-### Question: How do you find duplicate characters and frequencies?
+### Question 32: How do you find duplicate characters and frequencies?
 
 **Answer:**
 1. Traverse once and increment a count for each item.
@@ -556,7 +556,7 @@ console.log([...frequency(["a", "b", "a"])]); // [["a", 2], ["b", 1]]
 // Output: ["a", "n"], then [["a", 2], ["b", 1]].
 ```
 
-### Question: How do you remove duplicates and find min, max, and second-largest values?
+### Question 33: How do you remove duplicates and find min, max, and second-largest values?
 
 **Answer:**
 1. `Set` preserves first-seen order while removing duplicate primitive values.
@@ -579,7 +579,7 @@ console.log(unique([1, 2, 1]), minMax([4, -1, 7]), secondLargest([5, 1, 5, 3]));
 // Output: [1, 2] { min: -1, max: 7 } 3
 ```
 
-### Question: How do you find a missing number, even/odd values, and sort numbers?
+### Question 34: How do you find a missing number, even/odd values, and sort numbers?
 
 **Answer:**
 1. The sum formula assumes exactly one missing number from `0..n`, with no duplicates or out-of-range values.
@@ -599,7 +599,7 @@ console.log([10, 2, 1].sort((a, b) => a - b)); // [1, 2, 10]
 // Output: 2, { even: [2], odd: [1, 3] }, [1, 2, 10] (one value per line).
 ```
 
-### Question: How do you flatten nested arrays and find common elements?
+### Question 35: How do you flatten nested arrays and find common elements?
 
 **Answer:**
 1. Recursion is concise for moderate nesting but can hit stack limits for extreme depth.
@@ -618,7 +618,7 @@ console.log(common([1, 2, 2, 3], [2, 3])); // [2, 3]
 // Output: [1, 2, 3, 4], then [2, 3].
 ```
 
-### Question: How do you implement prime, Fibonacci, factorial, and FizzBuzz programs?
+### Question 36: How do you implement prime, Fibonacci, factorial, and FizzBuzz programs?
 
 **Answer:**
 1. A prime integer is at least two and has no divisor up to its square root.
@@ -657,7 +657,7 @@ console.log(isPrime(11), fibonacci(7), factorial(5), fizzBuzz(5));
 // Output: true [0, 1, 1, 2, 3, 5, 8] 120 [1, 2, "Fizz", 4, "Buzz"].
 ```
 
-### Question: How do you implement custom `map`, `filter`, and `reduce`?
+### Question 37: How do you implement custom `map`, `filter`, and `reduce`?
 
 **Answer:**
 1. Each callback receives the item, index, and original array.
@@ -699,7 +699,7 @@ console.log(myReduce([1, 2, 3], (sum, n) => sum + n, 0)); // 6
 // Output: [2, 4], [2, 3], and 6 (one value per line).
 ```
 
-### Question: How do you implement debounce and throttle?
+### Question 38: How do you implement debounce and throttle?
 
 **Answer:**
 1. Debounce runs after calls have stopped for the configured interval.
@@ -731,7 +731,7 @@ function throttle(callback, interval) {
 
 ## 5. Output-Based Questions
 
-### Question: What output do hoisting, closures, promises, and reference examples produce?
+### Question 39: What output do hoisting, closures, promises, and reference examples produce?
 
 **Answer:**
 1. `var` is initialized to `undefined` before its assignment.

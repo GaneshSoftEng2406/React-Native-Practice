@@ -22,7 +22,7 @@ Point-wise interview answers for React Native CLI fundamentals through productio
 
 ## 1. React Native Fundamentals
 
-### Question: What is React Native?
+### Question 1: What is React Native?
 
 **Answer:**
 1. React Native is a framework for building mobile applications with React and JavaScript or TypeScript.
@@ -31,7 +31,7 @@ Point-wise interview answers for React Native CLI fundamentals through productio
 4. React Native is not simply a WebView containing a web application.
 5. Performance and behavior depend on the React Native version, engine, architecture, native dependencies, and device.
 
-### Question: How does React Native render native UI without the browser DOM?
+### Question 2: How does React Native render native UI without the browser DOM?
 
 **Answer:**
 1. React Native uses React's component model with host components rendered through native platform renderers rather than React DOM.
@@ -40,7 +40,7 @@ Point-wise interview answers for React Native CLI fundamentals through productio
 4. Browser APIs such as `document`, `window`, and `localStorage` are not automatically available in a React Native runtime.
 5. Share business logic where appropriate, but use platform-native APIs and test platform behavior separately.
 
-### Question: What factors should be evaluated when choosing React Native for a cross-platform app?
+### Question 3: What factors should be evaluated when choosing React Native for a cross-platform app?
 
 **Answer:**
 1. Evaluate supported platforms, application requirements, team expertise, and existing investments.
@@ -49,7 +49,7 @@ Point-wise interview answers for React Native CLI fundamentals through productio
 4. Compare alternatives using a representative proof of concept rather than generic benchmark claims.
 5. Include long-term maintenance, upgrades, native ownership, and operational costs in the decision.
 
-### Question: What trade-offs should be considered when comparing React Native with Flutter?
+### Question 4: What trade-offs should be considered when comparing React Native with Flutter?
 
 **Answer:**
 1. React Native commonly uses JavaScript or TypeScript with React concepts; Flutter uses Dart and its own UI framework.
@@ -58,7 +58,7 @@ Point-wise interview answers for React Native CLI fundamentals through productio
 4. Benchmark representative screens on target devices instead of relying on general performance claims.
 5. Account for long-term upgrades, native-code ownership, and support for required platform APIs.
 
-### Question: What are React Native CLI and Expo, and what is a development build?
+### Question 5: What are React Native CLI and Expo, and what is a development build?
 
 **Answer:**
 1. This project uses the React Native Community CLI workflow, which maintains native Android and iOS project files directly.
@@ -67,7 +67,7 @@ Point-wise interview answers for React Native CLI fundamentals through productio
 4. A development build is an app binary customized for the project and its native dependencies.
 5. In a CLI project, install and configure native modules in the Android/iOS projects and rebuild the app; Expo-specific build services are not required.
 
-### Question: What does the React Native project structure contain?
+### Question 6: What does the React Native project structure contain?
 
 **Answer:**
 1. JavaScript or TypeScript source commonly holds screens, components, navigation, and data logic.
@@ -80,7 +80,7 @@ Point-wise interview answers for React Native CLI fundamentals through productio
 
 ## 2. Components, Layout, and Navigation
 
-### Question: What are the core React Native components?
+### Question 7: What are the core React Native components?
 
 **Answer:**
 1. `View` is a general layout container; `Text` displays text.
@@ -91,7 +91,7 @@ Point-wise interview answers for React Native CLI fundamentals through productio
 6. `Pressable` supports flexible press interactions such as press-in, press-out, and long-press; it is generally preferred for new custom controls.
 7. `TouchableOpacity` is a common older touch wrapper that lowers opacity while pressed; `Button` is a simple platform button with fewer styling options.
 
-### Question: How should reusable React Native components handle platform-specific behavior?
+### Question 8: How should reusable React Native components handle platform-specific behavior?
 
 **Answer:**
 1. Give a reusable component one clear responsibility and a small, well-named prop interface.
@@ -100,7 +100,7 @@ Point-wise interview answers for React Native CLI fundamentals through productio
 4. Keep business/data-fetching logic separate unless the component is intentionally a screen-level feature.
 5. Test behavior and accessibility on both platforms; do not assume one platform's rendering or interaction proves the other works.
 
-### Question: How do React Native styles and Flexbox work?
+### Question 9: How do React Native styles and Flexbox work?
 
 **Answer:**
 1. Styles are JavaScript objects, commonly grouped with `StyleSheet.create`.
@@ -132,7 +132,7 @@ const styles = StyleSheet.create({
 // Output: "Welcome" appears centered in the available view.
 ```
 
-### Question: How should safe areas be handled?
+### Question 10: How should safe areas be handled?
 
 **Answer:**
 1. Safe-area insets prevent important content from overlapping notches, status bars, and home indicators.
@@ -141,7 +141,7 @@ const styles = StyleSheet.create({
 4. Apply insets to the correct screen/container rather than adding arbitrary fixed padding.
 5. Test on devices with different cutouts, orientations, and system bars.
 
-### Question: How does navigation work in React Native?
+### Question 11: How does navigation work in React Native?
 
 **Answer:**
 1. Navigation libraries commonly support stack, bottom-tab, material-top-tab, and drawer patterns; some navigators require separate packages.
@@ -194,7 +194,7 @@ This example requires the compatible React Navigation packages and any native se
 
 ## 3. Data, State, and Device Features
 
-### Question: How should authentication, token refresh, and protected navigation be designed?
+### Question 12: How should authentication, token refresh, and protected navigation be designed?
 
 **Answer:**
 1. Treat server-side credential validation as authoritative; never rely on client-side checks to authenticate a user.
@@ -205,7 +205,7 @@ This example requires the compatible React Navigation packages and any native se
 6. Avoid logging tokens. A JWT may be signed without being encrypted, and decoding its claims on the client does not make them trusted authorization data.
 7. Test expired sessions, offline errors, duplicate submissions, and back navigation.
 
-### Question: What are AsyncStorage, secure storage, and local databases used for?
+### Question 13: What are AsyncStorage, secure storage, and local databases used for?
 
 **Answer:**
 1. AsyncStorage-style libraries are asynchronous key-value stores for non-secret preferences or cached values; they are not secure vaults.
@@ -214,7 +214,7 @@ This example requires the compatible React Navigation packages and any native se
 4. Choose storage based on sensitivity, query needs, encryption, synchronization, backup, and migration requirements.
 5. Version and migrate persisted data; handle corrupt, missing, or stale data.
 
-### Question: When should a React Native app use SQLite?
+### Question 14: When should a React Native app use SQLite?
 
 **Answer:**
 1. Use a relational local database when the app needs structured queries, indexes, transactions, or substantial offline data; AsyncStorage is a key-value store, not a SQL database.
@@ -223,7 +223,7 @@ This example requires the compatible React Navigation packages and any native se
 4. Design indexes and backup/encryption behavior before shipping persisted data.
 5. Keep database access behind a small data layer and test migrations against representative existing user data.
 
-### Question: How should `FlatList` pagination and infinite scrolling be implemented and optimized?
+### Question 15: How should `FlatList` pagination and infinite scrolling be implemented and optimized?
 
 **Answer:**
 1. Prefer `FlatList` or `SectionList` for large datasets; `ScrollView` eagerly renders all children.
@@ -237,7 +237,7 @@ This example requires the compatible React Navigation packages and any native se
 9. Prefer cursor pagination when the server supports it; offset pages may shift as records change.
 10. Handle pagination errors with a retry path, and do not advance the cursor until the request outcome is known.
 
-### Question: What should be considered for images and camera access?
+### Question 16: What should be considered for images and camera access?
 
 **Answer:**
 1. Use appropriately sized image assets; avoid decoding a huge original for a small view.
@@ -247,7 +247,7 @@ This example requires the compatible React Navigation packages and any native se
 5. Test on physical devices because simulator and emulator camera behavior may differ.
 6. For tests, mock the native camera module to test JavaScript states and permission/error handling; use a device or simulator end-to-end test for the actual capture/native integration.
 
-### Question: How should runtime permissions be requested?
+### Question 17: How should runtime permissions be requested?
 
 **Answer:**
 1. Request only permissions required for a user-facing feature.
@@ -256,14 +256,14 @@ This example requires the compatible React Navigation packages and any native se
 4. Provide a clear route to system settings when appropriate; do not repeatedly prompt after denial.
 5. Keep permission declarations, privacy disclosures, and actual app behavior consistent.
 
-### Question: How should keyboard and network state be handled in React Native?
+### Question 18: How should keyboard and network state be handled in React Native?
 
 **Answer:**
 1. Keyboard behavior depends on platform, input type, and screen layout; test focus, scrolling, and dismissal on devices.
 2. Network connectivity indicators are advisory; a connected device can still fail to reach a service.
 3. Use request-level success and error handling rather than treating a connectivity event as proof that an API request will succeed.
 
-### Question: How should offline support be implemented?
+### Question 19: How should offline support be implemented?
 
 **Answer:**
 1. Define which data can be read offline and how it is cached.
@@ -276,7 +276,7 @@ This example requires the compatible React Navigation packages and any native se
 
 ## 4. Architecture and Native Integration
 
-### Question: What are the Bridge architecture and New Architecture?
+### Question 20: What are the Bridge architecture and New Architecture?
 
 **Answer:**
 1. Historically, JavaScript and native code communicated through an asynchronous serialized Bridge.
@@ -286,7 +286,7 @@ This example requires the compatible React Navigation packages and any native se
 5. Confirm whether the app enables the architecture and whether each native dependency supports it.
 6. Do not assume JSI makes all cross-language calls synchronous or eliminates every performance cost.
 
-### Question: What are JSI, Fabric, TurboModules, Codegen, and Hermes?
+### Question 21: What are JSI, Fabric, TurboModules, Codegen, and Hermes?
 
 **Answer:**
 1. JSI is a C++ interface that allows JavaScript engines to interact with native/C++ facilities.
@@ -296,7 +296,7 @@ This example requires the compatible React Navigation packages and any native se
 5. Hermes is a JavaScript engine optimized for React Native use cases; the configured engine can depend on project/version choices.
 6. These concepts should be explained against the exact React Native version used by the app.
 
-### Question: What are native modules, native components, and native event emitters?
+### Question 22: What are native modules, native components, and native event emitters?
 
 **Answer:**
 1. A native module exposes platform functionality to JavaScript.
@@ -306,7 +306,7 @@ This example requires the compatible React Navigation packages and any native se
 5. JavaScript-to-native calls should validate inputs and surface errors instead of failing silently.
 6. Prefer maintained community or platform packages unless custom native behavior is necessary.
 
-### Question: How do Android and iOS application lifecycles affect React Native?
+### Question 23: How do Android and iOS application lifecycles affect React Native?
 
 **Answer:**
 1. Android activities and iOS application scenes have different native lifecycle callbacks.
@@ -315,7 +315,7 @@ This example requires the compatible React Navigation packages and any native se
 4. Native modules may need to react to lifecycle changes and unregister resources correctly.
 5. Test app suspension, resume, process recreation, permissions, and notification flows on real devices.
 
-### Question: How should background tasks be handled?
+### Question 24: How should background tasks be handled?
 
 **Answer:**
 1. Do not assume JavaScript continues running indefinitely after the app moves to the background.
@@ -325,7 +325,7 @@ This example requires the compatible React Navigation packages and any native se
 5. Test battery restrictions, force-quit behavior, and operating-system scheduling on devices.
 6. Timers may be delayed or suspended while the app is backgrounded; never use `setTimeout` or `setInterval` as a reliable background scheduler. Use an OS-supported background task mechanism for work that must survive suspension.
 
-### Question: How do you build an Android or iOS native module?
+### Question 25: How do you build an Android or iOS native module?
 
 **Answer:**
 1. Define a small typed API and document threading, permission, error, and lifecycle behavior.
@@ -339,7 +339,7 @@ This example requires the compatible React Navigation packages and any native se
 
 ## 5. Performance, Builds, and Security
 
-### Question: How do you diagnose and improve React Native performance?
+### Question 26: How do you diagnose and improve React Native performance?
 
 **Answer:**
 1. Measure on representative physical devices and release-like builds.
@@ -351,7 +351,7 @@ This example requires the compatible React Navigation packages and any native se
 7. Dropped frames occur when work blocks the UI thread, JavaScript thread, or rendering pipeline past a frame deadline; large lists, expensive layout, image decoding, and excessive updates can contribute.
 8. Profile the affected interaction to find the responsible thread and test the fix on lower-end supported hardware.
 
-### Question: What are Fastlane, R8/ProGuard, and crash reporting used for?
+### Question 27: What are Fastlane, R8/ProGuard, and crash reporting used for?
 
 **Answer:**
 1. Fastlane can automate repeatable build, signing, test, and release steps.
@@ -360,7 +360,7 @@ This example requires the compatible React Navigation packages and any native se
 4. Scrub personal data and secrets from logs, breadcrumbs, and crash reports.
 5. Test the production configuration; debug success does not guarantee release success.
 
-### Question: What are OTA updates and CodePush limitations?
+### Question 28: What are OTA updates and CodePush limitations?
 
 **Answer:**
 1. OTA systems can deliver compatible JavaScript and assets without a full store release, subject to platform policy and provider behavior.
@@ -370,7 +370,7 @@ This example requires the compatible React Navigation packages and any native se
 5. Microsoft App Center shut down on March 31, 2025, including its CodePush service; verify the current support, ownership, and store-policy compliance of any alternative before adopting it.
 6. Do not assume an OTA update bypasses app-store review rules or makes secrets in JavaScript private.
 
-### Question: What are the mobile security best practices?
+### Question 29: What are the mobile security best practices?
 
 **Answer:**
 1. Enforce authorization on the server; client-side checks are not a security boundary.
@@ -386,7 +386,7 @@ This example requires the compatible React Navigation packages and any native se
 
 ## 6. Practical Coding and Scenarios
 
-### Question: How should a React Native `FlatList` represent loading, empty, error, and refresh states?
+### Question 30: How should a React Native `FlatList` represent loading, empty, error, and refresh states?
 
 **Answer:**
 1. Track data, loading, refreshing, and error states separately.
@@ -452,7 +452,7 @@ export function PeopleScreen() {
 // Output: "Loading..." first, then people rows, the empty message, or a safe error message.
 ```
 
-### Question: A release crashes but debug works. How do you investigate?
+### Question 31: A release crashes but debug works. How do you investigate?
 
 **Answer:**
 1. Record OS, device, app version, engine, architecture, and release configuration.
@@ -461,7 +461,7 @@ export function PeopleScreen() {
 4. Reproduce with the release build locally or in a test distribution.
 5. Mitigate safely, add regression coverage, and verify rollout and crash-rate recovery.
 
-### Question: What is a senior-level approach to architecture or migration work?
+### Question 32: What is a senior-level approach to architecture or migration work?
 
 **Answer:**
 1. Clarify constraints, measurable goals, dependencies, and rollout risk.
@@ -472,7 +472,7 @@ export function PeopleScreen() {
 
 ## 7. Android and iOS Builds and Store Deployment
 
-### Question: How do you create Android and iOS builds for a React Native app?
+### Question 33: How do you create Android and iOS builds for a React Native app?
 
 **Answer:**
 1. This guide assumes a React Native Community CLI project with native `android/` and `ios/` directories.
@@ -499,7 +499,7 @@ export function PeopleScreen() {
 8. An iOS development or simulator build is not an App Store release. A production archive must use distribution signing and satisfy Apple's current submission requirements.
 9. Use the [React Native Android release guide](https://reactnative.dev/docs/signed-apk-android) for project-specific signing and build details.
 
-### Question: How do you deploy an Android app to Google Play?
+### Question 34: How do you deploy an Android app to Google Play?
 
 **Answer:**
 1. Create a Google Play Console developer account and an app record. Complete the app's store listing, contact details, privacy policy where applicable, content rating, target audience, and Data safety declarations.
@@ -511,7 +511,7 @@ export function PeopleScreen() {
 7. After testing, promote the signed AAB through Play Console to the intended release track and use a staged rollout when appropriate.
 8. Monitor crashes and Android vitals, and halt or roll back the rollout if a serious regression appears. See [Google Play Console setup](https://support.google.com/googleplay/android-developer/answer/9859152).
 
-### Question: How do you deploy an iOS app to the Apple App Store?
+### Question 35: How do you deploy an iOS app to the Apple App Store?
 
 **Answer:**
 1. Enroll in the Apple Developer Program, create the app's App ID and bundle identifier, and configure distribution signing. Add required capabilities, such as Push Notifications, before building.
@@ -531,7 +531,7 @@ export function PeopleScreen() {
 
 ## 8. Firebase and Push Notifications
 
-### Question: What is Firebase, and how do you integrate it into a React Native app?
+### Question 36: What is Firebase, and how do you integrate it into a React Native app?
 
 **Answer:**
 1. Firebase is Google's app-development platform. Depending on the product selected, it can provide services such as Authentication, Cloud Firestore, Analytics, Crashlytics, and Firebase Cloud Messaging (FCM).
@@ -567,7 +567,7 @@ export function PeopleScreen() {
    Enable Firestore and configure its Security Rules before using this pattern; never rely on client-side checks to protect records.
 8. Use React Native Firebase for the native Firebase integration in this CLI project, and avoid mixing it with the Firebase JavaScript SDK without a specific need. Follow the [React Native Firebase installation guide](https://rnfirebase.io/) and its [v26 migration guide](https://rnfirebase.io/migrating-to-v26).
 
-### Question: How do push notifications work, and how do you implement them?
+### Question 37: How do push notifications work, and how do you implement them?
 
 **Answer:**
 1. A push notification is sent by a trusted server through a provider such as FCM for Android or APNs for iOS. The operating system may display it while the app is backgrounded; when the app is foregrounded, the app can decide how to present it.
@@ -712,7 +712,7 @@ export function PeopleScreen() {
 
 ## 9. Deep Linking
 
-### Question: What is deep linking, and how do you support it in React Native?
+### Question 38: What is deep linking, and how do you support it in React Native?
 
 **Answer:**
 1. A deep link opens a specific screen or resource in an app. A **custom URL scheme** (for example, `shopapp://orders/42`) is easy to configure but is not verified ownership of a domain.
@@ -753,7 +753,7 @@ export function PeopleScreen() {
 
 8. For APIs and navigation configuration, see [React Native Linking](https://reactnative.dev/docs/linking) and [React Navigation deep linking](https://reactnavigation.org/docs/deep-linking/).
 
-### Question: Android App Links work, but iOS Universal Links do not. How do you troubleshoot?
+### Question 39: Android App Links work, but iOS Universal Links do not. How do you troubleshoot?
 
 **Answer:**
 1. Confirm the iOS bundle identifier and Team ID match the App ID used in the domain's `apple-app-site-association` file.
@@ -764,7 +764,7 @@ export function PeopleScreen() {
 
 ## 10. Bluetooth and BLE
 
-### Question: What is Bluetooth, and what is the difference between Bluetooth Classic and BLE?
+### Question 40: What is Bluetooth, and what is the difference between Bluetooth Classic and BLE?
 
 **Answer:**
 1. Bluetooth is a short-range wireless technology for exchanging data between nearby devices.
@@ -774,7 +774,7 @@ export function PeopleScreen() {
 5. For a React Native CLI app that acts as a BLE central (scans for peripherals and connects to them), `react-native-ble-plx` is one option. It supports BLE scanning, connecting, service/characteristic discovery, reads, writes, and notifications/indications.
 6. `react-native-ble-plx` is BLE-only: it does not support Bluetooth Classic or making the phone a BLE peripheral. Confirm the accessory's Bluetooth mode and GATT UUIDs before choosing it; use a different maintained native library if the device requires Classic Bluetooth or peripheral advertising.
 
-### Question: How do you implement a BLE connection in a React Native app?
+### Question 41: How do you implement a BLE connection in a React Native app?
 
 **Answer:**
 1. Identify the accessory's BLE services, characteristic UUIDs, security/pairing needs, and expected data format. Test the device with a BLE inspection tool before writing app code.
@@ -921,7 +921,7 @@ export function PeopleScreen() {
 
 ## 11. CLI Development and Native UI
 
-### Question: How do you create and run a React Native Community CLI app?
+### Question 42: How do you create and run a React Native Community CLI app?
 
 **Answer:**
 1. Install the environment prerequisites for the target: Node.js and Android development tooling for Android; macOS, Xcode, and CocoaPods for local iOS builds.
@@ -953,14 +953,14 @@ export function PeopleScreen() {
 4. Watchman is a separate filesystem-watching tool recommended by React Native for improved file watching on supported development environments; the Community CLI does not install it automatically. Follow the [current environment setup guide](https://reactnative.dev/docs/set-up-your-environment) for your operating system.
 5. For existing apps, do not rerun project initialization. Follow the version-specific integration and upgrade instructions instead. See [Get Started Without a Framework](https://reactnative.dev/docs/getting-started-without-a-framework).
 
-### Question: What is Yoga in React Native?
+### Question 43: What is Yoga in React Native?
 
 **Answer:**
 1. Yoga is the layout engine React Native uses to calculate component sizes and positions from style constraints.
 2. It implements Flexbox-style layout behavior across supported platforms, with React Native-specific defaults such as `flexDirection: 'column'`.
 3. Use React Native layout and style APIs rather than assuming browser CSS behavior; verify supported properties in the [React Native style reference](https://reactnative.dev/docs/style).
 
-### Question: How should orientation changes and responsive layouts be handled?
+### Question 44: How should orientation changes and responsive layouts be handled?
 
 **Answer:**
 1. Prefer flexible layouts and `useWindowDimensions()` for dimensions that must update when the available window changes.
@@ -968,7 +968,7 @@ export function PeopleScreen() {
 3. If the product must lock orientation, configure the native Android/iOS project or a compatible native package; React Native core does not provide one cross-platform orientation-lock setting.
 4. Test portrait, landscape, safe areas, keyboard presentation, and large/foldable screens on target devices.
 
-### Question: How is a native splash screen implemented?
+### Question 45: How is a native splash screen implemented?
 
 **Answer:**
 1. The operating system displays the launch screen before the JavaScript app is ready, so configure it as a native Android launch theme and iOS launch screen.
@@ -976,7 +976,7 @@ export function PeopleScreen() {
 3. Hide or transition away from the native splash screen when required startup work is complete; do not use an arbitrary timer as proof that the app is ready.
 4. If using a splash-screen package, verify its current native setup, architecture compatibility, and release behavior, then rebuild both platforms.
 
-### Question: How do `Modal` and Android hardware back handling work?
+### Question 46: How do `Modal` and Android hardware back handling work?
 
 **Answer:**
 1. React Native's built-in `Modal` renders content above the current screen; use its `onRequestClose` callback to respond to Android's back action while the modal is open.
@@ -985,7 +985,7 @@ export function PeopleScreen() {
 4. Remove event subscriptions on unmount and coordinate custom handling with the navigation library to avoid intercepting normal back navigation.
 5. See [Modal](https://reactnative.dev/docs/modal) and [BackHandler](https://reactnative.dev/docs/backhandler).
 
-### Question: Which animation APIs are available in React Native?
+### Question 47: Which animation APIs are available in React Native?
 
 **Answer:**
 1. The built-in `Animated` API is useful for values such as opacity and transforms; the native driver supports only compatible properties, not every layout/style property.
@@ -994,7 +994,7 @@ export function PeopleScreen() {
 4. Measure smoothness on representative devices and avoid doing expensive JavaScript work on every animation frame.
 5. See [Animated](https://reactnative.dev/docs/animated) and [LayoutAnimation](https://reactnative.dev/docs/layoutanimation).
 
-### Question: How do you write platform-specific React Native code?
+### Question 48: How do you write platform-specific React Native code?
 
 **Answer:**
 1. Use `Platform.OS` or `Platform.select()` for small differences in logic, styles, or configuration.
@@ -1004,7 +1004,7 @@ export function PeopleScreen() {
 5. Build and test both platforms because permission, lifecycle, styling, and native dependency behavior can differ.
 6. See [Platform-Specific Code](https://reactnative.dev/docs/platform-specific-code).
 
-### Question: What are Fast Refresh, React Native DevTools, and Flipper?
+### Question 49: What are Fast Refresh, React Native DevTools, and Flipper?
 
 **Answer:**
 1. Fast Refresh is the current development feature for applying many JavaScript/component edits quickly. It preserves function-component state when safe, but can reset state or perform a full reload in some cases; it is not a production update mechanism.
@@ -1013,7 +1013,7 @@ export function PeopleScreen() {
 4. Flipper was used by older React Native setups, but should not be assumed to be installed or supported by a current CLI template. Check the project's exact React Native version and dependency setup.
 5. See [Fast Refresh](https://reactnative.dev/docs/fast-refresh) and [React Native DevTools](https://reactnative.dev/docs/react-native-devtools).
 
-### Question: How do you load a local JSON file and configure environment values?
+### Question 50: How do you load a local JSON file and configure environment values?
 
 **Answer:**
 1. For static data bundled with the app, import a JSON file through Metro (for example, `import catalog from './catalog.json'`); a network `fetch` is not needed for a bundled file.
@@ -1021,7 +1021,7 @@ export function PeopleScreen() {
 3. Values embedded in a mobile JavaScript bundle or native binary can be extracted. Environment-variable packages do not make API keys or other secrets private.
 4. Keep server credentials on a trusted backend and avoid logging configuration values that contain sensitive information.
 
-### Question: How do you add a web target to a React Native CLI app?
+### Question 51: How do you add a web target to a React Native CLI app?
 
 **Answer:**
 1. React Native CLI targets Android and iOS by default; web support requires an additional implementation such as React Native Web and a compatible web bundler/configuration.
@@ -1029,7 +1029,7 @@ export function PeopleScreen() {
 3. Do not assume native modules, permissions, navigation behavior, or platform APIs work on web; check each dependency's support.
 4. Test the web bundle and accessibility separately from Android and iOS. See [React Native Web](https://necolas.github.io/react-native-web/).
 
-### Question: How do you test accessibility on iOS and Android?
+### Question 52: How do you test accessibility on iOS and Android?
 
 **Answer:**
 1. Use native semantic controls and provide appropriate accessibility roles, labels, hints, and state using the platform-supported React Native props.
@@ -1039,7 +1039,7 @@ export function PeopleScreen() {
 
 ## 12. Architecture, Testing, and Operations
 
-### Question: How should feature flags be designed for a production app?
+### Question 53: How should feature flags be designed for a production app?
 
 **Answer:**
 1. Define a safe default for each flag so the app behaves predictably offline or before remote configuration loads.
@@ -1047,7 +1047,7 @@ export function PeopleScreen() {
 3. Keep authorization and security decisions on the server; a client-side flag only controls presentation and can be changed by a modified client.
 4. Include flag ownership, expiry/removal, rollout monitoring, and rollback in the feature lifecycle.
 
-### Question: How do you implement real-time updates such as chat messages?
+### Question 54: How do you implement real-time updates such as chat messages?
 
 **Answer:**
 1. Choose a server-supported transport such as WebSocket, a managed real-time service, or Firebase, based on latency, delivery, offline, and scaling requirements.
@@ -1055,7 +1055,7 @@ export function PeopleScreen() {
 3. Handle reconnects with bounded backoff, duplicate events, ordering, app foreground/background transitions, and cleanup when screens or sessions end.
 4. Update state immutably and keep typing/presence events ephemeral; persist actual messages according to the product's data model.
 
-### Question: How do you manage app-wide themes such as dark mode?
+### Question 55: How do you manage app-wide themes such as dark mode?
 
 **Answer:**
 1. Define design tokens for colors, spacing, and typography, and expose the selected theme through Context or an appropriate shared-state layer.
@@ -1063,7 +1063,7 @@ export function PeopleScreen() {
 3. Persist a user's preference as non-sensitive data and initialize it before rendering theme-dependent screens to avoid a visible flash.
 4. Keep theme selection separate from authorization state and test contrast, system bars, modals, and native controls in each theme.
 
-### Question: How do you avoid blocking the JavaScript thread with heavy computation?
+### Question 56: How do you avoid blocking the JavaScript thread with heavy computation?
 
 **Answer:**
 1. Profile first; expensive parsing, transforms, or synchronous loops can delay JavaScript-driven interactions.
@@ -1072,7 +1072,7 @@ export function PeopleScreen() {
 4. Reanimated worklets are designed for animation/gesture work and are not a general replacement for arbitrary worker threads.
 5. Do not assume Node.js `worker_threads` or browser Web Workers exist in a standard React Native runtime.
 
-### Question: What should be considered when implementing geofencing and background location?
+### Question 57: What should be considered when implementing geofencing and background location?
 
 **Answer:**
 1. React Native core does not provide a complete geofencing service; use a maintained native location package or implement platform-native integrations.
@@ -1080,7 +1080,7 @@ export function PeopleScreen() {
 3. Background location is subject to OS scheduling, battery controls, user settings, and store policy; do not promise exact or continuous delivery.
 4. Minimize location collection, protect location data, and test permission denial, battery saver, reboot, force-stop/force-quit, and real-device behavior.
 
-### Question: How do you test React Native screens that depend on native modules?
+### Question 58: How do you test React Native screens that depend on native modules?
 
 **Answer:**
 1. Unit-test JavaScript/business logic with Jest and mock the native module boundary where appropriate.
@@ -1090,7 +1090,7 @@ export function PeopleScreen() {
 5. Validate hardware-dependent features on physical devices; simulators may not implement the sensor, camera, Bluetooth, or push-notification behavior being tested.
 6. Keep mocks faithful to the module contract and maintain at least one test path that exercises the real native integration.
 
-### Question: How do you diagnose native memory growth in a React Native app?
+### Question 59: How do you diagnose native memory growth in a React Native app?
 
 **Answer:**
 1. Reproduce the issue and compare JavaScript and native memory over repeated navigation, modal open/close, image-heavy, and background/foreground cycles.
@@ -1100,7 +1100,7 @@ export function PeopleScreen() {
 5. Large images and unbounded caches can cause memory pressure without being a traditional leak; reduce image dimensions and bound caches.
 6. Verify the fix with repeated runs on a release-like build and lower-memory hardware.
 
-### Question: How should React Native bundle size and native dynamic features be handled?
+### Question 60: How should React Native bundle size and native dynamic features be handled?
 
 **Answer:**
 1. Measure the generated Android/iOS artifact and JavaScript bundle before optimizing; identify large assets, dependencies, and startup imports.
@@ -1109,7 +1109,7 @@ export function PeopleScreen() {
 4. If using a bundle-splitting or dynamic-feature system, verify that it supports the exact React Native, Metro, platform, and OTA configuration, and test rollback and native-version compatibility.
 5. R8/ProGuard affect Android native artifacts; they do not automatically tree-shake JavaScript.
 
-### Question: What is an effective React Native CI/CD pipeline?
+### Question 61: What is an effective React Native CI/CD pipeline?
 
 **Answer:**
 1. Run formatting/lint, type checks, unit tests, and native dependency/build checks on pull requests.
@@ -1118,7 +1118,7 @@ export function PeopleScreen() {
 4. Publish versioned artifacts to internal testing tracks before production, then monitor crashes and rollout health.
 5. Automate repeatable signing and release steps, but retain platform-specific signing, artifact validation, and store-review checks.
 
-### Question: How do you structure a monorepo or white-label React Native suite?
+### Question 62: How do you structure a monorepo or white-label React Native suite?
 
 **Answer:**
 1. Separate app targets from shared packages such as UI, domain logic, API clients, and assets; define clear ownership and stable public interfaces.
@@ -1127,7 +1127,7 @@ export function PeopleScreen() {
 4. For white-label builds, use explicit product flavors/schemes, bundle/package identifiers, assets, and configuration. Do not treat client-side branding or configuration as a security boundary.
 5. Test shared packages in each consuming app and automate builds for every shipped variant.
 
-### Question: How would you structure a conditional multi-step onboarding flow?
+### Question 63: How would you structure a conditional multi-step onboarding flow?
 
 **Answer:**
 1. Model the flow as a navigator with explicit steps and a clear completion/exit route.
@@ -1136,7 +1136,7 @@ export function PeopleScreen() {
 4. Persist completion only after the flow is successfully finished, and handle app termination/resume according to product requirements.
 5. Test back navigation, process restart, validation errors, and users who have already completed onboarding.
 
-### Question: How should biometric authentication be integrated?
+### Question 64: How should biometric authentication be integrated?
 
 **Answer:**
 1. Use a maintained native authentication/secure-storage library compatible with the project's React Native version and architecture.
@@ -1145,7 +1145,7 @@ export function PeopleScreen() {
 4. Handle cancellation, lockout, unavailable hardware, enrollment changes, and device security settings.
 5. Biometrics alone do not authenticate the user to a server; pair them with a secure session design and server-side authorization.
 
-### Question: How do you safely migrate persisted AsyncStorage data?
+### Question 65: How do you safely migrate persisted AsyncStorage data?
 
 **Answer:**
 1. Version the persisted schema and perform deterministic migrations before reading the new shape.
@@ -1153,7 +1153,7 @@ export function PeopleScreen() {
 3. Back up or make recoverable any user-critical data, and test upgrades from every supported prior version.
 4. Do not move secrets into AsyncStorage during migration; use platform-backed secure storage for credentials.
 
-### Question: How do you support right-to-left (RTL) languages?
+### Question 66: How do you support right-to-left (RTL) languages?
 
 **Answer:**
 1. Localize text and test the layout with actual RTL locales, not only translated strings in an LTR layout.
@@ -1162,7 +1162,7 @@ export function PeopleScreen() {
 4. Check icons, gestures, navigation transitions, numbers, mixed-direction text, and accessibility reading order.
 5. See [I18nManager](https://reactnative.dev/docs/i18nmanager).
 
-### Question: Push notifications work on Android but not iOS. How do you investigate?
+### Question 67: Push notifications work on Android but not iOS. How do you investigate?
 
 **Answer:**
 1. Confirm the iOS bundle identifier matches the Firebase app and Apple App ID, and the provisioning profile includes the Push Notifications entitlement.
@@ -1171,7 +1171,7 @@ export function PeopleScreen() {
 4. Distinguish notification display from JavaScript background execution. Check payload type, foreground presentation, Background Modes, and APNs headers for the behavior being tested.
 5. Inspect device logs and server send responses, then verify cold-start taps and foreground delivery separately.
 
-### Question: How do you migrate a Community CLI app to Expo?
+### Question 68: How do you migrate a Community CLI app to Expo?
 
 **Answer:**
 1. First decide whether migration is necessary. A CLI app can use compatible Expo modules without converting the whole project to a managed workflow.
@@ -1182,14 +1182,14 @@ export function PeopleScreen() {
 
 ## 13. TypeScript with React Native
 
-### Question: How does TypeScript help in a React Native app, and when do you use `type` or `interface`?
+### Question 69: How does TypeScript help in a React Native app, and when do you use `type` or `interface`?
 
 **Answer:**
 1. TypeScript adds static checks and editor tooling for component props, navigation parameters, API data, and state; it does not validate network data at runtime.
 2. Both `type` and `interface` can describe object shapes. Interfaces support declaration merging and extension; type aliases are useful for unions, primitives, tuples, and composed types.
 3. Choose a consistent project convention and validate untrusted API/storage data at runtime even when TypeScript types exist.
 
-### Question: How do you type component props, optional values, and state?
+### Question 70: How do you type component props, optional values, and state?
 
 **Answer:**
 1. Define a props type/interface and mark optional properties with `?`; use `readonly` when a property should not be reassigned through that type.
@@ -1197,7 +1197,7 @@ export function PeopleScreen() {
 3. Type state from its initial value when inference is sufficient; supply a generic when the initial value is ambiguous, such as `useState<User | null>(null)`.
 4. Type refs with the referenced React Native component and `null` initial state where appropriate, for example `useRef<TextInput>(null)`.
 
-### Question: What are TypeScript utility types such as `Partial`, `Pick`, `Omit`, and `Record`?
+### Question 71: What are TypeScript utility types such as `Partial`, `Pick`, `Omit`, and `Record`?
 
 **Answer:**
 1. `Partial<T>` makes properties of `T` optional; `Readonly<T>` marks them readonly at compile time.
@@ -1205,14 +1205,14 @@ export function PeopleScreen() {
 3. `Record<K, V>` describes an object whose keys are in `K` and whose values are `V`.
 4. Use these types to express form drafts, API views, and lookup maps, but do not assume they clone or freeze runtime objects.
 
-### Question: How are generics and type narrowing useful in React Native?
+### Question 72: How are generics and type narrowing useful in React Native?
 
 **Answer:**
 1. Generics let reusable functions, Hooks, and components preserve the caller's data type instead of falling back to `any`.
 2. Narrow union types with runtime checks such as `typeof`, discriminant properties, or explicit null checks before accessing a value.
 3. Keep generic APIs constrained and understandable; add runtime validation for data received from servers, storage, or native modules.
 
-### Question: How do you type React Navigation route parameters?
+### Question 73: How do you type React Navigation route parameters?
 
 **Answer:**
 1. Define a root parameter-list type mapping each route name to its parameters or `undefined`.

@@ -15,7 +15,7 @@ Point-wise interview answers and focused React examples. Browser examples use Re
 
 ## 1. React Fundamentals
 
-### Question: What is React, and what role does it play in UI development?
+### Question 1: What is React, and what role does it play in UI development?
 
 **Answer:**
 1. JavaScript is a programming language; React is a library for building user interfaces.
@@ -24,7 +24,7 @@ Point-wise interview answers and focused React examples. Browser examples use Re
 4. This guide focuses on React's web renderer, which updates the browser DOM through React DOM.
 5. A React render describes what the UI should look like; React decides which host changes to commit.
 
-### Question: What are React's core features and high-level architecture?
+### Question 2: What are React's core features and high-level architecture?
 
 **Answer:**
 1. React builds user interfaces from composable components.
@@ -33,7 +33,7 @@ Point-wise interview answers and focused React examples. Browser examples use Re
 4. React DOM is the web renderer; routing, server-state caching, and application architecture are commonly provided by additional libraries or frameworks.
 5. Keep render logic pure because React may repeat or restart render work.
 
-### Question: What are JSX, elements, and components?
+### Question 3: What are JSX, elements, and components?
 
 **Answer:**
 1. JSX is syntax commonly transformed by build tooling into React element creation calls.
@@ -51,7 +51,7 @@ function Greeting({ name }) {
 // Output when rendered with name="Ada": <h1>Hello, Ada</h1>
 ```
 
-### Question: What is the difference between props and state?
+### Question 4: What is the difference between props and state?
 
 **Answer:**
 1. Props are inputs passed by a parent; components should treat them as read-only.
@@ -60,7 +60,7 @@ function Greeting({ name }) {
 4. Keep state minimal and derive values when they can be calculated from existing props or state.
 5. Lift state to the nearest common owner when multiple components need to coordinate.
 
-### Question: What is the Virtual DOM and reconciliation?
+### Question 5: What is the Virtual DOM and reconciliation?
 
 **Answer:**
 1. “Virtual DOM” commonly refers to React's in-memory element descriptions; it is not the browser DOM.
@@ -70,7 +70,7 @@ function Greeting({ name }) {
 5. The real DOM is the browser's live document tree; React's element descriptions are data used to calculate updates to that host tree.
 6. Reconciliation is not a guarantee that every React update is faster than hand-written DOM updates.
 
-### Question: What are React Fiber and concurrent rendering?
+### Question 6: What are React Fiber and concurrent rendering?
 
 **Answer:**
 1. Fiber is React's internal architecture for representing and scheduling rendering work.
@@ -79,7 +79,7 @@ function Greeting({ name }) {
 4. Effects and DOM mutations belong in the commit phase, not during render.
 5. Exact scheduling behavior depends on React version and APIs; avoid depending on undocumented internals.
 
-### Question: How do function components differ from class components?
+### Question 7: How do function components differ from class components?
 
 **Answer:**
 1. Function components use Hooks for state, effects, context, and refs.
@@ -88,7 +88,7 @@ function Greeting({ name }) {
 4. Class components remain in existing applications and are still used for Error Boundary implementations in common React APIs.
 5. Lifecycle methods and Hooks are not interchangeable one-to-one; effects should represent synchronization with external systems.
 
-### Question: What are the class component lifecycle phases?
+### Question 8: What are the class component lifecycle phases?
 
 **Answer:**
 1. Mounting creates and inserts a component, with methods such as `constructor`, `render`, and `componentDidMount`.
@@ -101,7 +101,7 @@ function Greeting({ name }) {
 
 ## 2. Components, State, and Hooks
 
-### Question: What are the Rules of Hooks?
+### Question 9: What are the Rules of Hooks?
 
 **Answer:**
 1. Call Hooks at the top level of a function component or custom Hook.
@@ -110,7 +110,7 @@ function Greeting({ name }) {
 4. Custom Hook names begin with `use` and may call other Hooks.
 5. Use the Hooks lint rules to detect many ordering and dependency mistakes.
 
-### Question: How does `useState` work?
+### Question 10: How does `useState` work?
 
 **Answer:**
 1. `useState(initialValue)` returns the current state and a setter.
@@ -135,7 +135,7 @@ export default function Counter() {
 // Output: button initially shows "Count: 0"; one click shows "Count: 1".
 ```
 
-### Question: What happens when class-component `setState` is called?
+### Question 11: What happens when class-component `setState` is called?
 
 **Answer:**
 1. `setState` queues a state update and schedules React to render; updates may be batched, so code should not assume the state changed immediately.
@@ -144,7 +144,7 @@ export default function Counter() {
 4. Read the updated result in a later render/lifecycle or use the class callback when appropriate, rather than reading `this.state` immediately after calling `setState`.
 5. Follow the [React `Component.setState` reference](https://react.dev/reference/react/Component#setstate) for current batching and updater behavior.
 
-### Question: What is `useEffect`, and how should its dependencies be chosen?
+### Question 12: What is `useEffect`, and how should its dependencies be chosen?
 
 **Answer:**
 1. `useEffect` synchronizes a component with an external system after commit, such as a subscription, timer, or network connection.
@@ -170,7 +170,7 @@ function PageTitle({ title }) {
 
 This example uses the browser `document` API and requires a web runtime.
 
-### Question: How does `useLayoutEffect` differ from `useEffect`?
+### Question 13: How does `useLayoutEffect` differ from `useEffect`?
 
 **Answer:**
 1. Both Hooks synchronize with external systems and require correct dependency and cleanup logic.
@@ -180,7 +180,7 @@ This example uses the browser `document` API and requires a web runtime.
 5. In development Strict Mode, setup/cleanup may run an extra cycle, so effects must clean up correctly.
 6. See the [React `useLayoutEffect` reference](https://react.dev/reference/react/useLayoutEffect) for its API and caveats.
 
-### Question: When should `useRef` be used?
+### Question 14: When should `useRef` be used?
 
 **Answer:**
 1. A ref stores a mutable value that does not cause a render when changed.
@@ -188,7 +188,7 @@ This example uses the browser `document` API and requires a web runtime.
 3. Do not use refs as a substitute for state when a change must update visible UI.
 4. Avoid reading or writing refs during render unless following a documented React pattern.
 
-### Question: What are `useMemo` and `useCallback`?
+### Question 15: What are `useMemo` and `useCallback`?
 
 **Answer:**
 1. `useMemo` caches a computed value between renders when dependencies are unchanged.
@@ -198,7 +198,7 @@ This example uses the browser `document` API and requires a web runtime.
 5. Measure performance first; memoization has complexity and comparison costs.
 6. React Compiler may automate some memoization when configured; follow the project's toolchain rather than adding memoization mechanically.
 
-### Question: What do `useContext` and `useReducer` do?
+### Question 16: What do `useContext` and `useReducer` do?
 
 **Answer:**
 1. `useContext` reads the nearest provider's value and subscribes the component to context changes.
@@ -226,7 +226,7 @@ console.log(reducer({ count: 0 }, { type: "increment" }));
 // Output: { count: 1 }
 ```
 
-### Question: How do you provide and consume a Context value?
+### Question 17: How do you provide and consume a Context value?
 
 **Answer:**
 1. Create a context with `createContext` and provide its value to a subtree.
@@ -256,7 +256,7 @@ function App() {
 // Output: <p>Theme: dark</p>
 ```
 
-### Question: What is a custom Hook?
+### Question 18: What is a custom Hook?
 
 **Answer:**
 1. A custom Hook extracts reusable stateful logic from components.
@@ -264,7 +264,7 @@ function App() {
 3. It follows the Rules of Hooks and should expose a small, clear API.
 4. It should clean up subscriptions and timers it creates.
 
-### Question: What is a higher-order component (HOC), and when is it useful?
+### Question 19: What is a higher-order component (HOC), and when is it useful?
 
 **Answer:**
 1. A HOC is a function that accepts a component and returns an enhanced component, commonly for cross-cutting behavior such as access control, instrumentation, or legacy integrations.
@@ -272,14 +272,14 @@ function App() {
 3. Preserve the wrapped component's props and useful static metadata, provide a descriptive `displayName`, and forward refs when the API requires them.
 4. Prefer Hooks and composition for new code when they make dependencies and data flow clearer; avoid stacking many opaque HOCs.
 
-### Question: What is the render-prop pattern?
+### Question 20: What is the render-prop pattern?
 
 **Answer:**
 1. A render prop is a function prop (often named `render` or supplied as a function child) that lets a parent choose what UI to render from data provided by a component.
 2. It can share behavior while keeping rendering customizable, but deeply nested render callbacks can reduce readability.
 3. Custom Hooks or ordinary component composition may be simpler for new code; use render props when the explicit rendering callback is valuable.
 
-### Question: How do controlled and uncontrolled inputs differ?
+### Question 21: How do controlled and uncontrolled inputs differ?
 
 **Answer:**
 1. A controlled input gets its current value from React state and reports changes through an event handler.
@@ -288,7 +288,7 @@ function App() {
 4. Provide labels, validation feedback, and accessible error descriptions.
 5. Avoid switching an input between controlled and uncontrolled modes during its lifetime.
 
-### Question: How should a React form validate and submit user input?
+### Question 22: How should a React form validate and submit user input?
 
 **Answer:**
 1. Keep input values in controlled state when the UI needs immediate validation or synchronization.
@@ -330,7 +330,7 @@ function NameForm() {
 
 ## 3. Data, Routing, and State Management
 
-### Question: How should lists, keys, and conditional rendering be implemented?
+### Question 23: How should lists, keys, and conditional rendering be implemented?
 
 **Answer:**
 1. Use conditional expressions or early returns for loading, error, empty, and success states.
@@ -339,7 +339,7 @@ function NameForm() {
 4. Do not generate a new random key on every render; that forces remounting and loses local state.
 5. Include accessible labels and semantics for interactive elements.
 
-### Question: What is prop drilling, and when is Context appropriate?
+### Question 24: What is prop drilling, and when is Context appropriate?
 
 **Answer:**
 1. Prop drilling passes values through intermediate components that do not use them.
@@ -348,7 +348,7 @@ function NameForm() {
 4. Context does not automatically provide reducers, middleware, caching, or selective subscriptions.
 5. Use Context for stable cross-cutting values; consider a dedicated state solution for complex shared state.
 
-### Question: Redux vs Context API: which should be used?
+### Question 25: Redux vs Context API: which should be used?
 
 **Answer:**
 1. Context is a React mechanism for distributing values through a subtree.
@@ -357,7 +357,7 @@ function NameForm() {
 4. Redux can help when many features share frequently updated client state, auditability, or consistent workflows.
 5. Choose based on update patterns and team needs; neither is automatically required for every app.
 
-### Question: What are Redux Toolkit and RTK Query?
+### Question 26: What are Redux Toolkit and RTK Query?
 
 **Answer:**
 1. Redux Toolkit (RTK) is the recommended way to write Redux; it provides `configureStore`, `createSlice`, and other utilities.
@@ -389,7 +389,7 @@ store.dispatch(increment());
 console.log(store.getState().counter.value); // Output: 1
 ```
 
-### Question: How does RTK Query caching and invalidation work?
+### Question 27: How does RTK Query caching and invalidation work?
 
 **Answer:**
 1. Endpoint arguments contribute to a cache key; matching subscribers can share cached results.
@@ -446,7 +446,7 @@ function App() {
 // Adding a post invalidates the Post list; active subscribers refetch it.
 ```
 
-### Question: How should API calls and errors be handled?
+### Question 28: How should API calls and errors be handled?
 
 **Answer:**
 1. Model loading, success, empty, and error states explicitly.
@@ -472,7 +472,7 @@ getPosts()
 // Output on failure: logs "Could not load posts:" and the error message.
 ```
 
-### Question: What is React Router, and how does routing work?
+### Question 29: What is React Router, and how does routing work?
 
 **Answer:**
 1. React Router is a common web routing library; it is separate from React itself.
@@ -503,7 +503,7 @@ function App() {
 // Output at /users/42: a link labeled "Open user" and heading "User 42".
 ```
 
-### Question: What are Error Boundaries?
+### Question 30: What are Error Boundaries?
 
 **Answer:**
 1. Error Boundaries catch rendering errors in descendant component trees and show fallback UI.
@@ -543,7 +543,7 @@ Error Boundaries do not catch event-handler errors or arbitrary asynchronous err
 
 ## 4. Rendering, Performance, and Accessibility
 
-### Question: What causes React components to render?
+### Question 31: What causes React components to render?
 
 **Answer:**
 1. A component may render when its state changes, its parent renders, or a subscribed context/store value changes.
@@ -552,7 +552,7 @@ Error Boundaries do not catch event-handler errors or arbitrary asynchronous err
 4. Derived data can often be calculated during render instead of stored redundantly in state.
 5. Use React DevTools Profiler to investigate actual render costs.
 
-### Question: How do `React.memo`, shallow comparison, and referential equality work?
+### Question 32: How do `React.memo`, shallow comparison, and referential equality work?
 
 **Answer:**
 1. `React.memo` can skip rendering a function component when props compare equal.
@@ -573,7 +573,7 @@ const UserCard = memo(function UserCard({ name }) {
 // Output with name="Ada": <p>User: Ada</p>.
 ```
 
-### Question: How do code splitting, lazy loading, and Suspense work?
+### Question 33: How do code splitting, lazy loading, and Suspense work?
 
 **Answer:**
 1. Code splitting separates code into chunks that can be loaded on demand.
@@ -600,7 +600,7 @@ function ReportsRoute() {
 // Output while the module loads: "Loading reports..."; then the Reports component.
 ```
 
-### Question: What are practical React performance best practices?
+### Question 34: What are practical React performance best practices?
 
 **Answer:**
 1. Profile before optimizing and focus on user-visible bottlenecks.
@@ -610,7 +610,7 @@ function ReportsRoute() {
 5. Use memoization only when it reduces measured work and dependencies remain correct.
 6. Optimize network payloads and image sizes as well as rendering.
 
-### Question: How do you improve accessibility?
+### Question 35: How do you improve accessibility?
 
 **Answer:**
 1. Use semantic HTML elements and native controls where possible.
@@ -619,7 +619,7 @@ function ReportsRoute() {
 4. Provide accessible names for icon-only buttons.
 5. Test with keyboard navigation and assistive technologies, not just visual inspection.
 
-### Question: What are React best practices for maintainable applications?
+### Question 36: What are React best practices for maintainable applications?
 
 **Answer:**
 1. Keep components focused and compose them instead of building deeply coupled components.
@@ -633,7 +633,7 @@ function ReportsRoute() {
 
 ## 5. Practical Coding and Testing
 
-### Question: How do you implement a debounced search component?
+### Question 37: How do you implement a debounced search component?
 
 **Answer:**
 1. Keep the input controlled.
@@ -692,7 +692,7 @@ function Search({ searchItems }) {
 // Output: a search field; after a quiet 300 ms, matching results or an error message.
 ```
 
-### Question: How do you implement a todo list?
+### Question 38: How do you implement a todo list?
 
 **Answer:**
 1. Give each todo a stable ID.
@@ -734,7 +734,7 @@ function Todos() {
 
 For persisted or multi-user data, generate IDs in the data layer and handle save failures.
 
-### Question: How do you test React components with Jest and React Testing Library?
+### Question 39: How do you test React components with Jest and React Testing Library?
 
 **Answer:**
 1. Test user-observable behavior rather than internal implementation details.
@@ -761,7 +761,7 @@ test("increments the displayed value", () => {
 
 ## 6. Scenario and Senior Questions
 
-### Question: A search result from an older request overwrites a newer result. What do you do?
+### Question 40: A search result from an older request overwrites a newer result. What do you do?
 
 **Answer:**
 1. Identify overlapping requests and reproduce with delayed responses.
@@ -769,7 +769,7 @@ test("increments the displayed value", () => {
 3. Ensure cleanup on unmount and handle aborts separately from genuine errors.
 4. Test that the latest query always controls the visible result.
 
-### Question: A large screen rerenders slowly. How do you investigate?
+### Question 41: A large screen rerenders slowly. How do you investigate?
 
 **Answer:**
 1. Profile the interaction with React DevTools and browser performance tools.
@@ -778,7 +778,7 @@ test("increments the displayed value", () => {
 4. Add memoization only after identifying avoidable repeated work.
 5. Re-measure to confirm improvement and check that behavior remains correct.
 
-### Question: How do you decide between local state, Context, Redux, and server-state caching?
+### Question 42: How do you decide between local state, Context, Redux, and server-state caching?
 
 **Answer:**
 1. Keep short-lived component UI state local.
@@ -787,7 +787,7 @@ test("increments the displayed value", () => {
 4. Use a server-state cache when remote data needs caching, refetching, invalidation, and request lifecycle management.
 5. Avoid storing the same source of truth independently in multiple systems.
 
-### Question: How do you make a senior-level design decision?
+### Question 43: How do you make a senior-level design decision?
 
 **Answer:**
 1. Clarify requirements, constraints, risk, and measurable success criteria.
@@ -796,7 +796,7 @@ test("increments the displayed value", () => {
 4. Define tests, observability, rollout, and rollback.
 5. Revisit the decision using production evidence rather than defending an outdated assumption.
 
-### Question: What are common React mistakes?
+### Question 44: What are common React mistakes?
 
 **Answer:**
 1. Mutating state or props directly.
